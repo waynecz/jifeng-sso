@@ -1,0 +1,15 @@
+{
+  "name": "@jifeng/sso-browser",
+  "version": "0.1.0",
+  "description": "Browser SDK for Jifeng internal SSO.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "license": "UNLICENSED"
+}

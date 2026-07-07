@@ -1,0 +1,12 @@
+.DS_Store
+dist/
+node_modules/
+*.log
+.env
+.env.*
+!.env.example
+
+# Deployment/runtime code with environment-specific config.
+sso-gateway/
+sso-feishu-test/
+docs/internal-sso.md

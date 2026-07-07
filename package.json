@@ -1,0 +1,26 @@
+{
+  "name": "@jifeng/sso",
+  "version": "0.1.0",
+  "description": "Browser and Node SDKs for the Jifeng SSO gateway.",
+  "type": "module",
+  "exports": {
+    "./browser": "./packages/sso-browser/src/index.js",
+    "./node": "./packages/sso-node/src/index.js"
+  },
+  "files": [
+    "packages/sso-browser/src",
+    "packages/sso-node/src",
+    "README.md"
+  ],
+  "workspaces": [
+    "packages/sso-browser",
+    "packages/sso-node"
+  ],
+  "scripts": {
+    "check": "node --check packages/sso-browser/src/index.js && node --check packages/sso-node/src/index.js"
+  },
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  }
+}
