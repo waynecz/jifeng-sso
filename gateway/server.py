@@ -614,6 +614,12 @@ class Handler(BaseHTTPRequestHandler):
     server_version = "JifengSSO/2.0"
 
     def log_message(self, fmt, *args):
+        # BaseHTTPRequestHandler includes the full request target in its default
+        # access log. OAuth callbacks and ticket redemption carry short-lived
+        # credentials in the query string, so those request lines must never be
+        # emitted. Security-relevant outcomes are recorded by audit_event().
+        if fmt == '"%s" %s %s':
+            return
         print("%s - %s" % (self.address_string(), fmt % args), flush=True)
 
     def write_json(self, status, payload, headers=None):

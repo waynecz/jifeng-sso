@@ -1,8 +1,10 @@
 import http.client
+import io
 import json
 import threading
 import time
 import unittest
+from contextlib import redirect_stdout
 from http.server import ThreadingHTTPServer
 from urllib.parse import parse_qs, quote, urlparse
 
@@ -191,9 +193,12 @@ class GatewayServerTest(unittest.TestCase):
 
     def test_ticket_is_one_time_and_bound_to_app(self):
         ticket = server.issue_ticket(TEST_USER, "test-app")
-        mismatch = self.request(f"/api/ticket?ticket={ticket}&app_id=other-app")
+        output = io.StringIO()
+        with redirect_stdout(output):
+            mismatch = self.request(f"/api/ticket?ticket={ticket}&app_id=other-app")
         self.assertEqual(mismatch["status"], 403)
         self.assertIn(ticket, server.TICKETS)
+        self.assertNotIn(ticket, output.getvalue())
 
         accepted = self.request(f"/api/ticket?ticket={ticket}&app_id=test-app")
         self.assertEqual(accepted["status"], 200)
