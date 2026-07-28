@@ -1,6 +1,6 @@
 {
   "name": "@jifeng/sso-node",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Node SDK and middleware for Jifeng internal SSO.",
   "type": "module",
   "main": "./src/index.js",

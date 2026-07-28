@@ -1,7 +1,7 @@
 {
   "name": "@jifeng/sso",
-  "version": "0.1.0",
-  "description": "Browser and Node SDKs for the Jifeng SSO gateway.",
+  "version": "0.2.0",
+  "description": "Browser and Node SDKs plus the generic Jifeng SSO gateway source.",
   "type": "module",
   "exports": {
     "./browser": "./packages/sso-browser/src/index.js",
@@ -10,14 +10,21 @@
   "files": [
     "packages/sso-browser/src",
     "packages/sso-node/src",
-    "README.md"
+    "README.md",
+    "gateway/server.py",
+    "gateway/README.md",
+    "gateway/apps.example.json",
+    "gateway/.env.example",
+    "gateway/start.sh",
+    "gateway/stop.sh"
   ],
   "workspaces": [
     "packages/sso-browser",
     "packages/sso-node"
   ],
   "scripts": {
-    "check": "node --check packages/sso-browser/src/index.js && node --check packages/sso-node/src/index.js"
+    "check": "node --check packages/sso-browser/src/index.js && node --check packages/sso-node/src/index.js && python3 -m py_compile gateway/server.py",
+    "test": "node --test test/*.test.js && python3 -m unittest discover -s gateway -p 'test_*.py'"
   },
   "license": "UNLICENSED",
   "engines": {

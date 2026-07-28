@@ -1,0 +1,9 @@
+{
+  "example-app": {
+    "name": "Example App",
+    "return_to": [
+      "http://app.example.internal/",
+      "http://127.0.0.1:8080/"
+    ]
+  }
+}

@@ -10,3 +10,10 @@ node_modules/
 sso-gateway/
 sso-feishu-test/
 docs/internal-sso.md
+
+# Generic gateway runtime files. Source and examples under gateway/ are tracked.
+gateway/.env.local
+gateway/apps.json
+gateway/server.pid
+gateway/server.log
+gateway/__pycache__/

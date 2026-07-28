@@ -16,7 +16,10 @@ npm install git+ssh://git@github.com/waynecz/jifeng-sso.git
 import { createSSOClient } from "@jifeng/sso/browser";
 
 const sso = createSSOClient({
-  ssoBaseUrl: "https://sso.example.com",
+  ssoBaseUrl: "https://sso.example.internal",
+  domainBaseUrl: "https://sso.example.internal",
+  ipBaseUrl: "http://10.0.0.10:8800",
+  domainSuffix: ".example.internal",
   appId: "my-app",
 });
 

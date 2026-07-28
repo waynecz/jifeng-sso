@@ -1,17 +1,31 @@
 export function createSSOClient(options = {}) {
+  const legacyBaseUrl = stripTrailingSlash(requiredOption(
+    options.ssoBaseUrl || options.domainBaseUrl || options.ipBaseUrl,
+    "ssoBaseUrl, domainBaseUrl, or ipBaseUrl",
+  ));
   const config = {
-    ssoBaseUrl: stripTrailingSlash(requiredOption(options.ssoBaseUrl, "ssoBaseUrl")),
     appId: requiredOption(options.appId, "appId"),
+    domainBaseUrl: stripTrailingSlash(options.domainBaseUrl || legacyBaseUrl),
+    ipBaseUrl: stripTrailingSlash(options.ipBaseUrl || legacyBaseUrl),
+    domainSuffix: normalizeDomainSuffix(options.domainSuffix || ".jifeng.com"),
     returnTo: options.returnTo || globalThis.location?.href,
     fetch: options.fetch || globalThis.fetch?.bind(globalThis),
+    location: options.location || globalThis.location,
   };
 
   if (!config.fetch) {
     throw new Error("fetch is required");
   }
 
+  function currentBaseUrl() {
+    const hostname = String(config.location?.hostname || "").toLowerCase();
+    return hostname.endsWith(config.domainSuffix)
+      ? config.domainBaseUrl
+      : config.ipBaseUrl;
+  }
+
   async function getSession() {
-    const response = await config.fetch(`${config.ssoBaseUrl}/api/session`, {
+    const response = await config.fetch(`${currentBaseUrl()}/api/session`, {
       credentials: "include",
       headers: {
         Accept: "application/json",
@@ -30,10 +44,10 @@ export function createSSOClient(options = {}) {
   }
 
   function login(returnTo = config.returnTo) {
-    const url = new URL(`${config.ssoBaseUrl}/login`);
+    const url = new URL(`${currentBaseUrl()}/login`);
     url.searchParams.set("app_id", config.appId);
-    url.searchParams.set("return_to", returnTo || globalThis.location?.href || "");
-    globalThis.location.assign(url.toString());
+    url.searchParams.set("return_to", returnTo || config.location?.href || "");
+    config.location.assign(url.toString());
   }
 
   async function requireLogin(returnTo = config.returnTo) {
@@ -44,9 +58,9 @@ export function createSSOClient(options = {}) {
   }
 
   function logout(returnTo = config.returnTo) {
-    const url = new URL(`${config.ssoBaseUrl}/logout`);
+    const url = new URL(`${currentBaseUrl()}/logout`);
     if (returnTo) url.searchParams.set("return_to", returnTo);
-    globalThis.location.assign(url.toString());
+    config.location.assign(url.toString());
   }
 
   function hasRole(user, role) {
@@ -62,13 +76,19 @@ export function createSSOClient(options = {}) {
     requireLogin,
     login,
     logout,
+    currentBaseUrl,
     hasRole,
     hasTag,
   };
 }
 
+function normalizeDomainSuffix(value) {
+  const result = String(value || "").trim().toLowerCase();
+  return result.startsWith(".") ? result : `.${result}`;
+}
+
 function stripTrailingSlash(value) {
-  return String(value).replace(/\/+$/, "");
+  return String(value || "").replace(/\/+$/, "");
 }
 
 function requiredOption(value, name) {
